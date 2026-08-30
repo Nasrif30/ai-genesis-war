@@ -1,0 +1,184 @@
+/* ==========================================================================
+   DARK COSMIC GLASSMORPHIC DESIGN SYSTEM
+   "THE GREATEST ESTATE DEVELOPER: AI GENESIS WAR" (Civilization Tycoon)
+   ========================================================================== */
+
+:root {
+  /* Cosmic Color Palette */
+  --bg-space: #030712;
+  --bg-surface-glass: rgba(10, 16, 36, 0.72);
+  --bg-surface-card: rgba(14, 22, 50, 0.85);
+  --bg-surface-inset: rgba(6, 10, 24, 0.6);
+  
+  /* Glowing Brand & Energy Tokens */
+  --accent-cyan: #00f0ff;
+  --accent-blue: #3b82f6;
+  --accent-purple: #a855f7;
+  --accent-gold: #f59e0b;
+  --accent-gold-bright: #fbbf24;
+  --accent-crimson: #ef4444;
+  --accent-emerald: #10b981;
+
+  /* Typography */
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-cinzel: 'Cinzel Decorative', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Text Colors */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-cyan: #38bdf8;
+  --text-gold: #fde047;
+
+  /* Glassmorphic Borders & Glows */
+  --border-subtle: rgba(70, 100, 180, 0.25);
+  --border-glow: rgba(0, 240, 255, 0.45);
+  --border-gold: rgba(251, 191, 36, 0.5);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.65);
+  --glow-cyan-sm: 0 0 12px rgba(0, 240, 255, 0.4);
+  --glow-gold-sm: 0 0 14px rgba(251, 191, 36, 0.45);
+  --glow-crimson-sm: 0 0 14px rgba(239, 68, 68, 0.45);
+
+  /* Layout Constants */
+  --topbar-height: 52px;
+  --bottombar-height: 60px;
+  --panel-width-left: 360px;
+  --panel-width-right: 340px;
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-space);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+  color: inherit;
+}
+
+select {
+  background-color: #060a1a;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+select option {
+  background-color: #060a1a;
+  color: #f8fafc;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(4, 8, 20, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(60, 90, 160, 0.4);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+/* Common Helper Classes */
+.font-cinzel { font-family: var(--font-cinzel); }
+.font-mono { font-family: var(--font-mono); }
+
+.glow-cyan { color: var(--accent-cyan); filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.7)); }
+.glow-gold { color: var(--accent-gold-bright); filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.7)); }
+.glow-blue { color: var(--accent-blue); filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.7)); }
+.glow-red { color: var(--accent-crimson); filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.7)); }
+.glow-purple { color: var(--accent-purple); filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.7)); }
+.glow-orange { color: #f97316; filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.7)); }
+
+.hidden { display: none !important; }
+
+/* Buttons & Interactive Elements */
+.btn-cosmic-glow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #030712;
+  background: linear-gradient(135deg, #00f0ff 0%, #38bdf8 50%, #818cf8 100%);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
+  transition: var(--transition-fast);
+}
+
+.btn-cosmic-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.75);
+}
+
+.btn-secondary-glow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  transition: var(--transition-fast);
+}
+
+.btn-secondary-glow:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--border-glow);
+  box-shadow: var(--glow-cyan-sm);
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.08); }
+}
+
+@keyframes energyClash {
+  0% { transform: scale(0.9) rotate(0deg); opacity: 0.8; }
+  50% { transform: scale(1.15) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0.9) rotate(360deg); opacity: 0.8; }
+}

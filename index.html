@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI GENESIS WAR | Multiverse Strategy Tycoon</title>
+  <meta name="description" content="A real-time AI Civilization Tycoon where raw API-named tribes evolve into civilizations and clash in the Tournament of Universes." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/index.css" />
+  <link rel="stylesheet" href="/src/styles/canvas.css" />
+  <link rel="stylesheet" href="/src/styles/hud.css" />
+  <link rel="stylesheet" href="/src/styles/modals.css" />
+</head>
+<body class="cosmic-theme">
+  
+  <!-- INTERACTIVE MULTIVERSE CANVAS VIEWPORT -->
+  <div id="canvas-container" class="canvas-container">
+    <canvas id="universe-canvas"></canvas>
+    
+    <!-- Floating Viewport Controls -->
+    <div class="canvas-floating-controls">
+      <button id="btn-zoom-in" class="hud-icon-btn" title="Zoom In">
+        <i data-lucide="plus"></i>
+      </button>
+      <button id="btn-zoom-out" class="hud-icon-btn" title="Zoom Out">
+        <i data-lucide="minus"></i>
+      </button>
+      <button id="btn-reset-view" class="hud-icon-btn" title="Reset Viewport">
+        <i data-lucide="compass"></i>
+      </button>
+      <button id="btn-toggle-vectors" class="hud-icon-btn active" title="Toggle Vectors">
+        <i data-lucide="git-merge"></i>
+      </button>
+    </div>
+
+    <!-- Active Universe Atmosphere Badge -->
+    <div id="universe-atmosphere-badge" class="universe-atmosphere-badge">
+      <span class="pulse-indicator"></span>
+      <span id="badge-universe-name" class="univ-title">Dimension Kai-01</span>
+      <span id="badge-climate" class="climate-tag">PARADISE</span>
+      <span id="badge-age" class="age-tag">Age: 0 Epochs</span>
+    </div>
+  </div>
+
+  <!-- PLANET LIVING SURFACE VIEW LAYER (Procedural Canvas with Tiny Humans) -->
+  <div id="surface-view-container" class="surface-view-container hidden">
+    <canvas id="surface-canvas"></canvas>
+
+    <!-- Surface Header Controls -->
+    <div class="surface-header-bar">
+      <button id="btn-exit-to-orbit" class="btn-clean-pill" title="Exit to Orbit View">
+        <i data-lucide="arrow-left"></i>
+        <span>Return to Orbit</span>
+      </button>
+      <div class="surface-badge">
+        <span class="surface-status-indicator"></span>
+        <span id="surface-entity-name" class="surface-title">The Openaians</span>
+        <span id="surface-stage-tag" class="surface-tag">Tribal Settlement</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HUD INTERFACE -->
+  <div id="app-hud" class="hud-layer">
+    
+    <!-- TOP SLIM NAVBAR -->
+    <header class="top-hud-bar">
+      <div class="hud-brand">
+        <img src="/assets/logo.png" alt="AI Genesis War" class="brand-logo-img" />
+        <span class="brand-title">AI GENESIS WAR</span>
+      </div>
+
+      <!-- Center Universe Tabs -->
+      <div class="hud-center-controls">
+        <div class="universe-selector-bar" id="universe-tabs-container"></div>
+        <button id="btn-create-universe" class="btn-clean-icon" title="Seed New Dimension">
+          <i data-lucide="plus"></i>
+        </button>
+      </div>
+
+      <!-- Right Metrics & Actions -->
+      <div class="hud-metrics-group">
+        <!-- Mana & Token Info -->
+        <div class="metric-pill">
+          <span class="metric-dot gold"></span>
+          <span class="metric-label">MANA</span>
+          <span id="metric-divine-tokens" class="metric-val">1,000</span>
+        </div>
+
+        <div class="metric-pill">
+          <span class="metric-dot cyan"></span>
+          <span class="metric-label">TOKENS</span>
+          <span id="metric-tokens-burned" class="metric-val">0</span>
+        </div>
+
+        <!-- Minimal Speed Controls -->
+        <div class="time-control-group">
+          <button id="btn-toggle-pause" class="time-btn" title="Pause / Resume">
+            <i data-lucide="play" id="icon-pause-play"></i>
+          </button>
+          <button id="btn-speed-1x" class="time-btn active">1x</button>
+          <button id="btn-speed-2x" class="time-btn">2x</button>
+          <button id="btn-speed-5x" class="time-btn">5x</button>
+          <button id="btn-step-tick" class="time-btn" title="Step 1 Tick">
+            <i data-lucide="skip-forward"></i>
+          </button>
+        </div>
+
+        <!-- Action Pill Buttons -->
+        <div class="system-nav-buttons">
+          <button id="btn-open-dossier" class="btn-clean-pill" title="Civilization Dossier">
+            <i data-lucide="file-text"></i>
+            <span>Dossier</span>
+          </button>
+          <button id="btn-open-chronicle" class="btn-clean-pill" title="Cosmic Chronicle">
+            <i data-lucide="activity"></i>
+            <span>Chronicle</span>
+          </button>
+          <button id="btn-open-tournament" class="btn-clean-pill" title="Tournament of Universes">
+            <i data-lucide="swords"></i>
+            <span>Tournament</span>
+          </button>
+          <button id="btn-open-lore" class="btn-clean-pill" title="Lore Vault">
+            <i data-lucide="scroll"></i>
+            <span>Lore</span>
+          </button>
+          <button id="btn-open-byok" class="btn-clean-pill" title="API Keys">
+            <i data-lucide="key"></i>
+            <span id="byok-status-text">Keys</span>
+          </button>
+          <button id="btn-toggle-audio" class="btn-clean-icon" title="Toggle Audio">
+            <i data-lucide="volume-2" id="icon-audio"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- POPABLE CIVILIZATION & TRIBE DOSSIER MODAL -->
+    <div id="modal-dossier-backdrop" class="cosmic-modal-backdrop hidden">
+      <div id="left-civ-inspector" class="modal-card popable-dossier-card">
+        <div class="modal-header">
+          <div class="title-group">
+            <i data-lucide="file-text"></i>
+            <div>
+              <h2 class="modal-title">ENTITY DOSSIER</h2>
+              <p class="modal-subtitle">Genetic code, thought streams, and societal metrics.</p>
+            </div>
+          </div>
+          <button id="btn-close-civ-inspector" class="modal-close-btn" title="Close Dossier">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="panel-content-scroll" id="civ-inspector-content">
+          <div class="empty-state" id="civ-empty-state">
+            <i data-lucide="crosshair" class="empty-icon"></i>
+            <p>Select any entity node on the map to inspect its data and thought stream.</p>
+          </div>
+
+          <div id="civ-active-details" class="civ-active-details hidden">
+            <!-- Hero Card -->
+            <div class="civ-hero-card">
+              <div class="civ-flag-container" id="civ-flag-render"></div>
+              <div class="civ-identity">
+                <h2 id="civ-name" class="civ-title">The Openaians</h2>
+                <span id="civ-epithet" class="civ-epithet">"Tribe of the Four Oracles"</span>
+                <div class="civ-epoch-badge" id="civ-epoch-badge">
+                  <span id="civ-epoch">Tribal Dawn</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Model Tier -->
+            <div class="civ-ai-badge">
+              <div class="ai-tier-info">
+                <span class="ai-label">AI MODEL:</span>
+                <span id="civ-ai-model" class="ai-model-name">OpenAI GPT-4o</span>
+              </div>
+              <div class="ai-burn-meter">
+                <div class="burn-bar-fill" id="civ-burn-bar" style="width: 30%;"></div>
+              </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="civ-tabs-nav">
+              <button class="civ-tab-btn active" data-civ-tab="tab-overview">Overview</button>
+              <button class="civ-tab-btn" data-civ-tab="tab-tech">Tech</button>
+              <button class="civ-tab-btn" data-civ-tab="tab-leadership">Leader</button>
+              <button class="civ-tab-btn" data-civ-tab="tab-diplomacy">Diplomacy</button>
+              <button class="civ-tab-btn" data-civ-tab="tab-mind">AI Mind</button>
+            </div>
+
+            <!-- Tab 1: Overview -->
+            <div class="civ-tab-pane active" id="tab-overview">
+              <div class="stat-grid-2x2">
+                <div class="stat-box">
+                  <span class="stat-label">Population</span>
+                  <span id="civ-stat-pop" class="stat-val">240</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Status</span>
+                  <span id="civ-stat-military" class="stat-val">Nomadic</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Milestones</span>
+                  <span id="civ-stat-tech" class="stat-val">Tier I</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Ambition</span>
+                  <span id="civ-stat-ambition" class="stat-val">Survival</span>
+                </div>
+              </div>
+
+              <div class="civ-section">
+                <h4 class="section-title">Philosophy / Instinct</h4>
+                <p id="civ-philosophy" class="philosophy-quote">
+                  "We calculate optimal tool efficiency and map adjacent terrain."
+                </p>
+              </div>
+
+              <div class="civ-section">
+                <h4 class="section-title">Structures & Totems</h4>
+                <div id="civ-megastructures-list" class="badge-list"></div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Tech & Milestones -->
+            <div class="civ-tab-pane" id="tab-tech">
+              <div class="tech-tree-container" id="civ-tech-tree-view"></div>
+            </div>
+
+            <!-- Tab 3: Leadership -->
+            <div class="civ-tab-pane" id="tab-leadership">
+              <div class="leader-card">
+                <div class="leader-avatar" id="civ-leader-avatar">
+                  <i data-lucide="crown"></i>
+                </div>
+                <div class="leader-info">
+                  <h4 id="civ-leader-name" class="leader-name">Chieftain Vance</h4>
+                  <span id="civ-leader-title" class="leader-title">Primitive Elder</span>
+                  <div class="leader-traits" id="civ-leader-traits"></div>
+                </div>
+              </div>
+              <div class="factions-section">
+                <h4 class="section-title">Ancestral Heritage</h4>
+                <div id="civ-factions-list" class="factions-list"></div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Diplomacy -->
+            <div class="civ-tab-pane" id="tab-diplomacy">
+              <div id="civ-diplomacy-relations" class="relations-list"></div>
+            </div>
+
+            <!-- Tab 5: AI Mind -->
+            <div class="civ-tab-pane" id="tab-mind">
+              <div class="ai-mind-stream">
+                <div class="mind-step">
+                  <span class="mind-tag">Internal Context</span>
+                  <div id="civ-mind-context" class="mind-code"></div>
+                </div>
+                <div class="mind-step">
+                  <span class="mind-tag">Structured AI Decision</span>
+                  <pre id="civ-mind-response" class="mind-code json-output"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPABLE COSMIC CHRONICLE MODAL -->
+    <div id="modal-chronicle-backdrop" class="cosmic-modal-backdrop hidden">
+      <div id="right-chronicle" class="modal-card popable-chronicle-card">
+        <div class="modal-header">
+          <div class="title-group">
+            <i data-lucide="activity"></i>
+            <div>
+              <h2 class="modal-title">COSMIC CHRONICLE</h2>
+              <p class="modal-subtitle">Real-time chronicle of warfare, technological discoveries, and miracles.</p>
+            </div>
+          </div>
+          <button id="btn-close-chronicle" class="modal-close-btn" title="Close Chronicle">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="panel-content-scroll chronicle-feed" id="chronicle-feed-container"></div>
+      </div>
+    </div>
+
+    <!-- MINIMAL FLOATING DIVINE DOCK -->
+    <div class="bottom-dock-container">
+      <div class="minimal-dock">
+        <button class="dock-btn" id="btn-divine-resource" title="Resource Cache (100 Mana)">
+          <i data-lucide="gem"></i>
+          <span class="dock-label">Resource</span>
+          <span class="dock-cost">100</span>
+        </button>
+        
+        <button class="dock-btn" id="btn-divine-prophecy" title="God Prophecy (150 Mana)">
+          <i data-lucide="message-square"></i>
+          <span class="dock-label">Prophecy</span>
+          <span class="dock-cost">150</span>
+        </button>
+        
+        <button class="dock-btn" id="btn-divine-miracle" title="Cosmic Miracle (250 Mana)">
+          <i data-lucide="sparkles"></i>
+          <span class="dock-label">Miracle</span>
+          <span class="dock-cost">250</span>
+        </button>
+        
+        <button class="dock-btn" id="btn-divine-smite" title="Divine Smite (300 Mana)">
+          <i data-lucide="zap"></i>
+          <span class="dock-label">Smite</span>
+          <span class="dock-cost">300</span>
+        </button>
+        
+        <button class="dock-btn" id="btn-divine-rift" title="Dimensional Rift (400 Mana)">
+          <i data-lucide="orbit"></i>
+          <span class="dock-label">Rift</span>
+          <span class="dock-cost">400</span>
+        </button>
+        
+        <button class="dock-btn" id="btn-divine-cataclysm" title="Summon Cataclysm (500 Mana)">
+          <i data-lucide="flame"></i>
+          <span class="dock-label">Cataclysm</span>
+          <span class="dock-cost">500</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- COMPACT DISCREET AI OBSERVER (BOTTOM-RIGHT) -->
+    <div id="narrator-widget" class="narrator-compact-pill collapsed">
+      <div class="narrator-pill-header" id="narrator-drag-handle">
+        <div class="narrator-identity">
+          <div class="narrator-eye">
+            <div class="pupil"></div>
+          </div>
+          <span class="narrator-name">OBSERVER</span>
+        </div>
+        <div class="narrator-header-actions">
+          <button id="btn-narrator-tts" class="mini-btn active" title="Toggle Voice">
+            <i data-lucide="volume-2" id="icon-narrator-voice"></i>
+          </button>
+          <button id="btn-narrator-collapse" class="mini-btn" title="Toggle Window">
+            <i data-lucide="chevron-up" id="icon-narrator-collapse"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="narrator-window-body" id="narrator-body">
+        <div class="narrator-personality-bar">
+          <select id="narrator-persona-select" class="hud-select">
+            <option value="historian">Serious Historian</option>
+            <option value="gremlin" selected>Chaotic Gremlin</option>
+            <option value="god">Ancient God</option>
+            <option value="sports">Interstellar Announcer</option>
+            <option value="doomer">Existential Doomer</option>
+            <option value="hype">Cosmic Hype Specialist</option>
+          </select>
+        </div>
+
+        <div class="narrator-speech-bubble" id="narrator-speech-text">
+          "Welcome, Supreme Architect. Dimension-01 has sparked its primal fire."
+        </div>
+
+        <form id="narrator-ask-form" class="narrator-ask-form">
+          <input type="text" id="narrator-ask-input" placeholder="Query Observer..." autocomplete="off" />
+          <button type="submit" class="hud-icon-btn" title="Send">
+            <i data-lucide="send"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODALS -->
+
+  <!-- MODAL 1: TOURNAMENT -->
+  <div id="modal-tournament" class="cosmic-modal-backdrop hidden">
+    <div class="modal-card tournament-arena-card">
+      <div class="modal-header">
+        <div class="title-group">
+          <i data-lucide="trophy"></i>
+          <div>
+            <h2 class="modal-title">TOURNAMENT OF UNIVERSES</h2>
+            <p class="modal-subtitle">Champion Civilizations clash for Multiverse Dominion.</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close-modal="modal-tournament">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="tournament-body">
+        <div class="tournament-stage-bar">
+          <div class="tournament-stage-info">
+            <span class="stage-label">STAGE:</span>
+            <span id="tournament-current-round" class="stage-value">GRAND CLASH OF REALMS</span>
+          </div>
+          <div class="tournament-actions">
+            <button id="btn-start-tournament-match" class="btn-clean-pill primary">
+              <i data-lucide="swords"></i>
+              <span>Initiate Clash</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tournament-arena-split">
+          <div class="tournament-bracket-panel">
+            <h3 class="panel-subhead">Brackets</h3>
+            <div id="tournament-bracket-tree" class="bracket-tree-container"></div>
+          </div>
+
+          <div class="tournament-clash-panel">
+            <h3 class="panel-subhead">Battle Arena</h3>
+            
+            <div class="battle-stage-arena" id="tournament-battle-stage">
+              <div class="fighter-card" id="fighter-1-card">
+                <div class="fighter-avatar" id="f1-avatar">
+                  <i data-lucide="globe"></i>
+                </div>
+                <h4 id="f1-name" class="fighter-name">Universe Alpha</h4>
+                <span id="f1-civ" class="fighter-civ">The Openaians</span>
+                <div class="power-meter">
+                  <div class="power-fill" id="f1-power-bar" style="width: 80%;"></div>
+                </div>
+                <div class="fighter-quote" id="f1-quote">"Our Dyson Swarms will prevail."</div>
+              </div>
+
+              <div class="clash-center-nexus">
+                <div class="energy-beam-struggle" id="energy-beam-fx">
+                  <div class="beam-left"></div>
+                  <div class="beam-clash-spark"></div>
+                  <div class="beam-right"></div>
+                </div>
+                <div class="judge-ai-box">
+                  <span class="judge-tag">JUDGE AI</span>
+                  <div class="judge-scoring-verdict" id="judge-verdict-text">
+                    Awaiting opening arguments...
+                  </div>
+                </div>
+              </div>
+
+              <div class="fighter-card" id="fighter-2-card">
+                <div class="fighter-avatar" id="f2-avatar">
+                  <i data-lucide="disc"></i>
+                </div>
+                <h4 id="f2-name" class="fighter-name">Universe Beta</h4>
+                <span id="f2-civ" class="fighter-civ">The Anthropians</span>
+                <div class="power-meter">
+                  <div class="power-fill" id="f2-power-bar" style="width: 75%;"></div>
+                </div>
+                <div class="fighter-quote" id="f2-quote">"We are the dark entropy."</div>
+              </div>
+            </div>
+
+            <div class="judge-scorecard-grid">
+              <div class="score-card">
+                <span class="score-metric">Tech</span>
+                <div class="score-comparison"><span id="f1-score-tech">92</span> vs <span id="f2-score-tech">88</span></div>
+              </div>
+              <div class="score-card">
+                <span class="score-metric">Philosophy</span>
+                <div class="score-comparison"><span id="f1-score-philo">85</span> vs <span id="f2-score-philo">94</span></div>
+              </div>
+              <div class="score-card">
+                <span class="score-metric">Military</span>
+                <div class="score-comparison"><span id="f1-score-mil">98</span> vs <span id="f2-score-mil">90</span></div>
+              </div>
+              <div class="score-card">
+                <span class="score-metric">Ambition</span>
+                <div class="score-comparison"><span id="f1-score-amb">95</span> vs <span id="f2-score-amb">91</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BYOK & TRIBES -->
+  <div id="modal-byok" class="cosmic-modal-backdrop hidden">
+    <div class="modal-card byok-card">
+      <div class="modal-header">
+        <div class="title-group">
+          <i data-lucide="key"></i>
+          <div>
+            <h2 class="modal-title">API KEYS & TRIBES</h2>
+            <p class="modal-subtitle">Keys are stored locally in your browser.</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close-modal="modal-byok">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="byok-body">
+        <div class="summoned-tribe-card" id="summoned-tribe-preview-card"></div>
+
+        <div class="byok-engine-toggle-card">
+          <div class="toggle-info">
+            <h4>Active AI Engine Mode</h4>
+            <p id="engine-mode-description">Using built-in procedural neural engine. Zero token cost.</p>
+          </div>
+          <div class="mode-switch-group">
+            <button id="btn-mode-sim" class="mode-btn active">Simulated Engine</button>
+            <button id="btn-mode-byok" class="mode-btn">Live API</button>
+          </div>
+        </div>
+
+        <div class="provider-key-list" id="provider-inputs-list">
+          <div class="provider-row" data-provider="openai">
+            <div class="provider-meta">
+              <span class="provider-name" style="color: #10b981;">The Openaians (OpenAI)</span>
+              <span class="provider-badge">GPT-4o</span>
+            </div>
+            <div class="provider-input-wrapper">
+              <input type="password" class="hud-input key-input" data-provider="openai" placeholder="sk-proj-..." />
+              <button class="btn-test-key" data-provider="openai">Test</button>
+            </div>
+          </div>
+
+          <div class="provider-row" data-provider="anthropic">
+            <div class="provider-meta">
+              <span class="provider-name" style="color: #f59e0b;">The Anthropians (Claude)</span>
+              <span class="provider-badge">Claude 3.5</span>
+            </div>
+            <div class="provider-input-wrapper">
+              <input type="password" class="hud-input key-input" data-provider="anthropic" placeholder="sk-ant-..." />
+              <button class="btn-test-key" data-provider="anthropic">Test</button>
+            </div>
+          </div>
+
+          <div class="provider-row" data-provider="gemini">
+            <div class="provider-meta">
+              <span class="provider-name" style="color: #3b82f6;">The Geminites (Gemini)</span>
+              <span class="provider-badge">Gemini 2.0</span>
+            </div>
+            <div class="provider-input-wrapper">
+              <input type="password" class="hud-input key-input" data-provider="gemini" placeholder="AIzaSy..." />
+              <button class="btn-test-key" data-provider="gemini">Test</button>
+            </div>
+          </div>
+
+          <div class="provider-row" data-provider="groq">
+            <div class="provider-meta">
+              <span class="provider-name" style="color: #facc15;">The Groqians (Groq)</span>
+              <span class="provider-badge">Llama 3.3</span>
+            </div>
+            <div class="provider-input-wrapper">
+              <input type="password" class="hud-input key-input" data-provider="groq" placeholder="gsk_..." />
+              <button class="btn-test-key" data-provider="groq">Test</button>
+            </div>
+          </div>
+
+          <div class="provider-row" data-provider="mistral">
+            <div class="provider-meta">
+              <span class="provider-name" style="color: #cbd5e1;">The Mistralians (Mistral)</span>
+              <span class="provider-badge">Mistral Large</span>
+            </div>
+            <div class="provider-input-wrapper">
+              <input type="password" class="hud-input key-input" data-provider="mistral" placeholder="Key..." />
+              <button class="btn-test-key" data-provider="mistral">Test</button>
+            </div>
+          </div>
+
+          <div class="provider-row" data-provider="openrouter">
+            <div class="provider-meta">
+              <span class="provider-name" style="color: #14b8a6;">The Routeborn (OpenRouter)</span>
+              <span class="provider-badge">DeepSeek-R1</span>
+            </div>
+            <div class="provider-input-wrapper">
+              <input type="password" class="hud-input key-input" data-provider="openrouter" placeholder="sk-or-..." />
+              <button class="btn-test-key" data-provider="openrouter">Test</button>
+            </div>
+          </div>
+
+          <div class="provider-row custom-endpoint-row" data-provider="custom">
+            <div class="provider-meta">
+              <span class="provider-name" style="color: #a855f7;">The Voidspawn (Local/Ollama)</span>
+              <span class="provider-badge">Custom URL</span>
+            </div>
+            <div class="provider-custom-inputs">
+              <input type="text" class="hud-input endpoint-input" id="custom-endpoint-url" placeholder="http://localhost:11434/v1" />
+              <input type="password" class="hud-input key-input" data-provider="custom" placeholder="Key" />
+              <button class="btn-test-key" data-provider="custom">Test</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="byok-settings-card">
+          <div class="checkbox-row">
+            <input type="checkbox" id="chk-round-robin" checked />
+            <label for="chk-round-robin">Multi-Provider Round-Robin Failover</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="chk-auto-upgrade" checked />
+            <label for="chk-auto-upgrade">Auto-Upgrade (Tribe to Civilization Promotion)</label>
+          </div>
+        </div>
+
+        <div class="modal-footer" style="justify-content: space-between;">
+          <button id="btn-random-provider-war" class="btn-clean-pill" style="border-color: #f43f5e; color: #fda4af;">
+            <i data-lucide="swords"></i>
+            <span>Random Provider War</span>
+          </button>
+          <button id="btn-save-keys" class="btn-clean-pill primary">Save & Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: SEED DIMENSION -->
+  <div id="modal-create-universe" class="cosmic-modal-backdrop hidden">
+    <div class="modal-card universe-creator-card">
+      <div class="modal-header">
+        <div class="title-group">
+          <i data-lucide="sparkles"></i>
+          <div>
+            <h2 class="modal-title">SEED NEW DIMENSION</h2>
+            <p class="modal-subtitle">Configure the laws of physics and starting stage.</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close-modal="modal-create-universe">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="form-seed-universe" class="universe-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-univ-name">Dimension Designation</label>
+            <input type="text" id="input-univ-name" class="hud-input" value="Dimension Kai-09" required />
+          </div>
+
+          <div class="form-group">
+            <label for="select-genesis-stage">Starting Stage</label>
+            <select id="select-genesis-stage" class="hud-select">
+              <option value="tribal" selected>Raw Tribal Dawn</option>
+              <option value="civilization">Ascended Civilization</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="select-civ-count">Capacity</label>
+            <select id="select-civ-count" class="hud-select">
+              <option value="2">2 Entities</option>
+              <option value="4" selected>4 Entities</option>
+              <option value="8">8 Entities</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Climate Preset</label>
+            <div class="climate-presets-grid">
+              <label class="climate-card-option">
+                <input type="radio" name="climate-preset" value="paradise" checked />
+                <div class="climate-card-box">
+                  <span class="climate-name">Cosmic Bloom</span>
+                  <span class="climate-desc">Abundant resources, peaceful evolution.</span>
+                </div>
+              </label>
+
+              <label class="climate-card-option">
+                <input type="radio" name="climate-preset" value="volcanic" />
+                <div class="climate-card-box">
+                  <span class="climate-name">Volcanic Forge</span>
+                  <span class="climate-desc">Extreme energy, aggressive militarism.</span>
+                </div>
+              </label>
+
+              <label class="climate-card-option">
+                <input type="radio" name="climate-preset" value="ice" />
+                <div class="climate-card-box">
+                  <span class="climate-name">Absolute Zero</span>
+                  <span class="climate-desc">Harsh cold, rapid innovation.</span>
+                </div>
+              </label>
+
+              <label class="climate-card-option">
+                <input type="radio" name="climate-preset" value="void" />
+                <div class="climate-card-box">
+                  <span class="climate-name">Void Nexus</span>
+                  <span class="climate-desc">Unstable spacetime, wandering rogue AI.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" class="btn-clean-pill primary">
+            <span>Ignite Genesis</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: LORE VAULT -->
+  <div id="modal-lore" class="cosmic-modal-backdrop hidden">
+    <div class="modal-card lore-card">
+      <div class="modal-header">
+        <div class="title-group">
+          <i data-lucide="scroll"></i>
+          <div>
+            <h2 class="modal-title">LORE VAULT</h2>
+            <p class="modal-subtitle">Ascended Overseers, Erased Dimensions, and Scriptures.</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close-modal="modal-lore">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="lore-body">
+        <div class="lore-tabs-nav">
+          <button class="lore-tab-btn active" data-lore-tab="lore-overseers">Overseers</button>
+          <button class="lore-tab-btn" data-lore-tab="lore-erased">Erased</button>
+          <button class="lore-tab-btn" data-lore-tab="lore-scriptures">Scriptures</button>
+          <button class="lore-tab-btn" data-lore-tab="lore-export">Export</button>
+        </div>
+
+        <div class="lore-tab-pane active" id="lore-overseers">
+          <div class="overseer-hall-grid" id="overseer-records-grid"></div>
+        </div>
+
+        <div class="lore-tab-pane" id="lore-erased">
+          <div class="erased-list-container" id="erased-universes-list"></div>
+        </div>
+
+        <div class="lore-tab-pane" id="lore-scriptures">
+          <div class="scriptures-library" id="scriptures-library-list"></div>
+        </div>
+
+        <div class="lore-tab-pane" id="lore-export">
+          <div class="export-box">
+            <h3>Download History</h3>
+            <p>Export JSON or Markdown archive of active and erased civilizations.</p>
+            <div class="export-actions-row">
+              <button id="btn-export-json" class="btn-clean-pill"><i data-lucide="file-json"></i> JSON</button>
+              <button id="btn-export-markdown" class="btn-clean-pill"><i data-lucide="file-text"></i> Markdown</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: PROPHECY -->
+  <div id="modal-prophecy" class="cosmic-modal-backdrop hidden">
+    <div class="modal-card prophecy-card">
+      <div class="modal-header">
+        <div class="title-group">
+          <i data-lucide="message-square"></i>
+          <div>
+            <h2 class="modal-title">TRANSMIT PROPHECY</h2>
+          </div>
+        </div>
+        <button class="modal-close-btn" data-close-modal="modal-prophecy">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="form-send-prophecy" class="prophecy-form">
+        <div class="form-group">
+          <label>Target Entity</label>
+          <select id="select-prophecy-target" class="hud-select"></select>
+        </div>
+        <div class="form-group">
+          <label>Revelation Text</label>
+          <textarea id="prophecy-text" class="hud-textarea" rows="3" placeholder="Inscribe divine guidance..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn-clean-pill primary">
+            <span>Inscribe (150 Mana)</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: UNIFICATION CEREMONY -->
+  <div id="modal-unification" class="cosmic-modal-backdrop hidden">
+    <div class="modal-card unification-card">
+      <div class="modal-header">
+        <div class="title-group">
+          <i data-lucide="sparkles"></i>
+          <div>
+            <h2 class="modal-title">UNIFICATION EVENT</h2>
+            <p class="modal-subtitle">A new civilization ascends from the tribal dawn.</p>
+          </div>
+        </div>
+        <button id="btn-close-unification" class="modal-close-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="unification-body">
+        <div class="unification-hero-banner">
+          <span class="unification-ascension-tag">ASCENDED CIVILIZATION</span>
+          <h2 id="unification-civ-title" class="unification-civ-name font-cinzel">THE ANTHROPIC DOMINION</h2>
+          <p id="unification-civ-myth" class="unification-myth-quote"></p>
+          <div class="unification-absorbed-container">
+            <span class="absorbed-label">Ancestral Clans:</span>
+            <div id="unification-absorbed-tribes" class="badge-list"></div>
+          </div>
+        </div>
+
+        <div class="unification-dialogue-box">
+          <h4 class="section-title">Council of Chieftains</h4>
+          <div class="dialogue-stream" id="unification-dialogue-stream"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
